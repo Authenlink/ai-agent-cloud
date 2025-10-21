@@ -1,41 +1,61 @@
-# Agent IA Pydantic - Dynamous AI Agent Mastery
+# AI Agent Cloud Platform
 
-Un agent IA puissant construit avec Pydantic AI pour le cours Dynamous AI Agent Mastery qui combine RAG Agentique (Retrieval Augmented Generation), mémoire à long terme, recherche web, analyse d'images et capacités d'exécution de code. Cet agent peut être configuré pour fonctionner avec des LLMs basés sur le cloud ou locaux. L'implémentation du pipeline RAG a également été créée de manière à ce que vous puissiez très facilement intégrer votre propre source de données comme un autre pipeline.
+Une plateforme d'agent IA intelligente construite avec Pydantic AI qui combine RAG (Retrieval Augmented Generation), mémoire à long terme, recherche web, analyse d'images et capacités d'exécution de code. Cette plateforme est conçue pour fonctionner entièrement dans le cloud avec des services managés.
 
-### L'objectif de cet agent est double :
+## Vue d'ensemble
 
-1. Vous montrer comment construire un agent IA en Python pour passer des outils no-code à la création d'une fondation pour un agent IA véritablement prêt pour la production.
+Un agent IA conversationnel avec une interface Streamlit épurée, permettant d'interroger vos documents Google Drive, de rechercher sur le web, d'analyser des images et d'exécuter du code Python de manière sécurisée. L'agent utilise Supabase comme base de données vectorielle et Postgres pour la mémoire à long terme.
 
-2. Démontrer un agent IA puissant (une version Python du prototype n8n) avec un large ensemble d'outils. Quel que soit l'agent IA que vous souhaitez construire pour votre propre cas d'usage, il y aura certainement des composants de cet agent (RAG, mémoire à long terme, etc.) que vous pourrez récupérer et incorporer dans votre code, même s'il n'est pas construit avec le même framework d'agent !
+## Fonctionnalités
 
-## Capacités de l'Agent
-
-- **RAG Agentique**: Interrogez vos documents avec une intelligence contextuelle (Google Drive)
-- **Mémoire à Long Terme**: L'agent se souvient des informations importantes des conversations précédentes
-- **Recherche Web**: Recherchez sur internet en utilisant l'API Brave ou SearXNG
-- **Analyse d'Images**: Analysez des images avec des LLMs capables de vision
-- **Exécution de Code**: Générez et exécutez du code Python en toute sécurité
-- **Support Multi-LLM**: Fonctionne avec OpenAI, OpenRouter ou des modèles Ollama locaux
-- **Interface Streamlit**: Interface de chat simple pour interagir avec l'agent (interface complète dans un module ultérieur)
+- **RAG Google Drive**: Interrogez vos documents Google Drive avec une recherche sémantique intelligente
+- **Mémoire à Long Terme**: L'agent se souvient du contexte des conversations précédentes
+- **Recherche Web**: Recherche en temps réel sur internet via l'API Brave
+- **Analyse d'Images**: Analysez et décrivez des images avec des modèles de vision
+- **Exécution de Code**: Génération et exécution sécurisée de code Python
+- **Support Multi-LLM**: Compatible OpenAI et OpenRouter
+- **Interface Streamlit**: Interface de chat moderne et épurée
 
 ## Structure du Projet
 
 ```
-4_Pydantic_AI_Agent/
-├── .env.example               # Exemple de variables d'environnement
-├── requirements.txt           # Dépendances du projet
-├── agent.py                   # Implémentation principale de l'agent Pydantic AI
-├── clients.py                 # Configuration des clients pour LLMs, bases de données et mémoire long terme
-├── prompt.py                  # Template du prompt système
-├── tools.py                   # Implémentations des outils de l'agent
-├── streamlit_ui.py            # Interface utilisateur Streamlit basique
-├── RAG_Pipeline/              # Composants du pipeline RAG
-│   ├── common/                # Fonctionnalités RAG communes
-│   │   ├── db_handler.py      # Opérations DB pour RAG
-│   │   ├── text_processor.py  # Fonctions pour préparer le texte pour la DB vectorielle
-│   ├── Google_Drive/          # Intégration Google Drive
-│   │   ├── main.py            # Point d'entrée pour le pipeline RAG Google Drive
-│   │   ├── drive_watcher.py   # Logique de traitement des fichiers Google Drive
+AI-AGENT-CLOUD/
+├── .env.example                    # Exemple de variables d'environnement
+├── .gitignore                      # Fichiers à ignorer par Git
+├── requirements.txt                # Dépendances du projet principal
+├── README.md                       # Documentation du projet
+│
+├── agent.py                        # Implémentation principale de l'agent Pydantic AI
+├── clients.py                      # Configuration des clients pour LLMs, bases de données et mémoire
+├── prompt.py                       # Template du prompt système
+├── tools.py                        # Implémentations des outils de l'agent
+├── chat_ui.py                      # Interface utilisateur Streamlit
+│
+├── sql/                            # Scripts SQL pour la base de données
+│   ├── documents.sql               # Table des documents avec embeddings vectoriels
+│   ├── document_metadata.sql       # Table de métadonnées des documents
+│   ├── document_rows.sql           # Table pour les données tabulaires
+│   └── execute_sql_rpc.sql         # Fonction RPC pour exécuter des requêtes SQL
+│
+├── RAG_Pipeline/                   # Pipeline de traitement RAG
+│   ├── requirements.txt            # Dépendances du pipeline RAG
+│   ├── README.md                   # Documentation du pipeline RAG
+│   │
+│   ├── common/                     # Fonctionnalités RAG communes
+│   │   ├── db_handler.py           # Opérations DB pour RAG
+│   │   └── text_processor.py       # Préparation du texte pour la DB vectorielle
+│   │
+│   └── Google_Drive/               # Intégration Google Drive
+│       ├── config.json             # Configuration du pipeline Google Drive
+│       ├── credentials.json.template # Template pour les identifiants Google Drive
+│       ├── main.py                 # Point d'entrée du pipeline RAG Google Drive
+│       ├── drive_watcher.py        # Logique de traitement des fichiers
+│       └── tests/                  # Tests unitaires
+│           ├── conftest.py
+│           └── test_drive_watcher.py
+│
+└── .streamlit/                     # Configuration Streamlit
+    └── config.toml                 # Paramètres de l'interface
 ```
 
 ## Instructions d'Installation
@@ -43,21 +63,6 @@ Un agent IA puissant construit avec Pydantic AI pour le cours Dynamous AI Agent 
 ### Prérequis
 
 - Python 3.11+
-
-#### Si vous exécutez l'agent localement :
-
-- [Package Local AI installé](https://github.com/coleam00/local-ai-packaged) (recommandé)
-
-OU
-
-Hébergé localement :
-
-- Supabase
-- Ollama
-- SearXNG
-
-#### Si vous n'exécutez pas l'agent localement :
-
 - Projet Supabase
 - Clés API pour le fournisseur LLM (OpenAI ou OpenRouter)
 - Clé API Brave
@@ -65,14 +70,16 @@ Hébergé localement :
 
 ### Configuration de l'Environnement
 
-1. Clonez le dépôt (si ce n'est pas déjà fait)
+1. Clonez le dépôt :
+
+```bash
+git clone https://github.com/Authenlink/ai-agent-cloud.git
+cd ai-agent-cloud
+```
 
 2. Créez et activez un environnement virtuel pour l'agent :
 
 ```bash
-# Naviguez vers le répertoire du projet
-cd AI_Agents_Mastery/4_Pydantic_AI_Agent
-
 # Créez un environnement virtuel
 python -m venv venv
 
@@ -80,7 +87,7 @@ python -m venv venv
 # Sur Windows :
 venv\Scripts\activate
 # Sur macOS/Linux :
-# source venv/bin/activate
+source venv/bin/activate
 
 # Installez les dépendances
 pip install -r requirements.txt
@@ -99,7 +106,7 @@ python -m venv venv
 # Sur Windows :
 venv\Scripts\activate
 # Sur macOS/Linux :
-# source venv/bin/activate
+source venv/bin/activate
 
 # Installez les dépendances
 pip install -r requirements.txt
@@ -109,9 +116,7 @@ pip install -r requirements.txt
 
 ```bash
 # Depuis le répertoire principal du projet
-copy .env.example .env
-# Sur macOS/Linux :
-# cp .env.example .env
+cp .env.example .env
 ```
 
 5. Configurez votre fichier `.env` avec les valeurs appropriées :
@@ -120,13 +125,12 @@ copy .env.example .env
 
 #### Configuration du LLM
 
-```
-# Le fournisseur pour votre LLM (openai, openrouter, ou ollama)
+```env
+# Le fournisseur pour votre LLM (openai ou openrouter)
 LLM_PROVIDER=openai
 
 # URL de base pour l'instance compatible OpenAI
 # OpenAI : https://api.openai.com/v1
-# Ollama : http://localhost:11434/v1
 # OpenRouter : https://openrouter.ai/api/v1
 LLM_BASE_URL=https://api.openai.com/v1
 
@@ -136,7 +140,6 @@ LLM_API_KEY=your_api_key_here
 # Le modèle LLM à utiliser (doit supporter les outils/appels de fonction)
 # Exemple OpenAI : gpt-4o-mini
 # Exemple OpenRouter : anthropic/claude-3.7-sonnet
-# Exemple Ollama : qwen2.5:14b-instruct-8k
 LLM_CHOICE=gpt-4o-mini
 
 # LLM Vision pour l'analyse d'images
@@ -145,8 +148,8 @@ VISION_LLM_CHOICE=gpt-4o-mini
 
 #### Configuration des Embeddings
 
-```
-# Le fournisseur pour votre modèle d'embedding (openai ou ollama)
+```env
+# Le fournisseur pour votre modèle d'embedding
 EMBEDDING_PROVIDER=openai
 
 # URL de base pour le modèle d'embedding
@@ -157,16 +160,15 @@ EMBEDDING_API_KEY=your_api_key_here
 
 # Le modèle d'embedding à utiliser
 # Exemple OpenAI : text-embedding-3-small
-# Exemple Ollama : nomic-embed-text
 EMBEDDING_MODEL_CHOICE=text-embedding-3-small
 ```
 
 #### Configuration de la Base de Données
 
-```
+```env
 # URL de la DB Postgres pour mem0 (mémoire à long terme)
 # Format : postgresql://[user]:[password]@[host]:[port]/[database_name]
-DATABASE_URL=postgresql://postgres:password@localhost:5432/mydb
+DATABASE_URL=postgresql://postgres:password@host:5432/database
 
 # Configuration Supabase pour RAG
 SUPABASE_URL=your_supabase_url
@@ -175,20 +177,14 @@ SUPABASE_SERVICE_KEY=your_supabase_service_key
 
 #### Configuration de la Recherche Web
 
-```
-# Clé API Brave (laisser vide si vous utilisez SearXNG)
+```env
+# Clé API Brave pour la recherche web
 BRAVE_API_KEY=your_brave_api_key
-
-# Point de terminaison SearXNG (laisser vide si vous utilisez Brave)
-# Configuration Local AI : http://localhost:8080 ou http://searxng:8080 si dans Docker
-SEARXNG_BASE_URL=
 ```
 
 ## Configuration de la Base de Données
 
-### Implémentation Cloud
-
-1. Créez un projet Supabase sur [https://supabase.com](https://supabase.com) si vous ne l'avez pas déjà fait pour le prototype n8n.
+1. Créez un projet Supabase sur [https://supabase.com](https://supabase.com)
 
 2. Créez les tables nécessaires en exécutant les scripts SQL dans le répertoire `sql` :
 
@@ -199,25 +195,7 @@ SEARXNG_BASE_URL=
      - `sql/document_rows.sql` : Crée la table pour les données tabulaires
      - `sql/execute_sql_rpc.sql` : Crée la fonction RPC pour exécuter des requêtes SQL
 
-   **Note :** Vous devez exécuter le script `execute_sql_rpc.sql` même si vous avez suivi le prototype. Cela crée une fonction RPC sécurisée qui permet à l'agent d'exécuter des requêtes SQL en lecture seule sur vos données de documents.
-
-   > **Note :** Si vous avez déjà créé ces tables pour le prototype n8n, vous pouvez ignorer cette étape. Les tables sont exactement les mêmes !
-
-### Implémentation Locale
-
-Si vous utilisez le package Local AI ou une instance Supabase auto-hébergée :
-
-1. Naviguez vers l'onglet Éditeur SQL dans Supabase (http://localhost:8000 pour votre tableau de bord Supabase par défaut)
-
-2. Exécutez les mêmes scripts SQL mentionnés ci-dessus :
-
-   - `sql/documents.sql`
-   - `sql/document_metadata.sql`
-   - `sql/document_rows.sql`
-
-   > **Important :** Pour les implémentations Ollama locales utilisant des modèles comme nomic-embed-text, vous devrez modifier les dimensions vectorielles dans les scripts SQL de 1536 à 768 (ou quelles que soient les dimensions de votre modèle d'embedding) avant de les exécuter.
-
-   > **Note :** Vous avez peut-être déjà créé ces tables pour le prototype n8n, mais comme ce projet est unifié avec l'implémentation cloud contrairement à n8n, vous devrez supprimer et recréer les tables documents (précédemment 'documents_pg') et document_metadata !
+   **Note :** Le script `execute_sql_rpc.sql` crée une fonction RPC sécurisée qui permet à l'agent d'exécuter des requêtes SQL en lecture seule sur vos données de documents.
 
 ## Exécution du Pipeline RAG
 
@@ -231,11 +209,12 @@ Le Pipeline RAG traite les documents de Google Drive et les stocke dans la base 
    - Créez un nouveau projet
    - Activez l'API Google Drive (recherchez Google Drive en haut et cliquez sur "Activer")
    - Créez des identifiants OAuth 2.0 (choisissez "Application de bureau" lorsque le type d'application vous est demandé)
-   - Téléchargez le fichier JSON des identifiants et sauvegardez-le comme `RAG_Pipeline/Google_Drive/credentials.json`
+   - Téléchargez le fichier JSON des identifiants
+   - Copiez le contenu dans `RAG_Pipeline/Google_Drive/credentials.json` (utilisez `credentials.json.template` comme référence)
 
 2. [Optionnel] Configurez le pipeline Google Drive :
 
-   - Vous pouvez modifier `RAG_Pipeline/Google_Drive/config.json` pour spécifier un dossier par défaut à surveiller - Recommandé.
+   - Vous pouvez modifier `RAG_Pipeline/Google_Drive/config.json` pour spécifier un dossier par défaut à surveiller
    - Ou utilisez l'argument `--folder-id` lors de l'exécution pour spécifier un dossier spécifique
 
 3. Activez l'environnement virtuel du Pipeline RAG :
@@ -248,7 +227,7 @@ Le Pipeline RAG traite les documents de Google Drive et les stocke dans la base 
    # Sur Windows :
    venv\Scripts\activate
    # Sur macOS/Linux :
-   # source venv/bin/activate
+   source venv/bin/activate
    ```
 
 4. Exécutez le pipeline Google Drive :
@@ -257,7 +236,7 @@ Le Pipeline RAG traite les documents de Google Drive et les stocke dans la base 
    ```
    - À la première exécution, vous serez invité à vous authentifier avec Google
 
-Ce script s'exécutera maintenant en continu et vérifiera chaque minute (cette valeur est configurable avec le paramètre --interval [secondes]) s'il y a de nouveaux fichiers, des fichiers mis à jour ou supprimés et les synchronisera avec la base de connaissances Supabase. Cela recherchera également récursivement dans tous les sous-dossiers de l'ID du dossier parent que vous fournissez !
+Ce script s'exécutera maintenant en continu et vérifiera chaque minute (configurable avec `--interval [secondes]`) s'il y a de nouveaux fichiers, des fichiers mis à jour ou supprimés et les synchronisera avec la base de connaissances Supabase. Il recherchera également récursivement dans tous les sous-dossiers !
 
 ## Exécution de l'Agent
 
@@ -266,14 +245,11 @@ Ce script s'exécutera maintenant en continu et vérifiera chaque minute (cette 
 1. Activez l'environnement virtuel de l'agent :
 
    ```bash
-   # Naviguez vers le répertoire du projet
-   cd AI_Agents_Mastery/4_Pydantic_AI_Agent
-
    # Activez l'environnement virtuel
    # Sur Windows :
    venv\Scripts\activate
    # Sur macOS/Linux :
-   # source venv/bin/activate
+   source venv/bin/activate
    ```
 
 2. Exécutez l'interface Streamlit :
@@ -284,10 +260,46 @@ Ce script s'exécutera maintenant en continu et vérifiera chaque minute (cette 
 
 3. Ouvrez votre navigateur et naviguez vers l'URL affichée dans le terminal (typiquement http://localhost:8501)
 
-## Dépannage
+## Points d'attention
 
-- **Incompatibilité des Dimensions Vectorielles** : Assurez-vous que les dimensions d'embedding dans votre base de données correspondent au modèle que vous utilisez. Les modèles OpenAI utilisent généralement 1536 dimensions, tandis que nomic-embed-text d'Ollama utilise 768.
+Voici les 5 problèmes les plus courants lors de la configuration :
 
-- **Support des Appels de Fonction** : Tous les modèles ne supportent pas les appels de fonction. Si vous utilisez Ollama, assurez-vous d'utiliser un modèle qui supporte cette fonctionnalité (comme Qwen).
+1. **Dimensions des embeddings incompatibles**
+   - Les modèles OpenAI utilisent 1536 dimensions pour `text-embedding-3-small`
+   - Si vous changez de modèle d'embedding, vous devez recréer vos tables Supabase avec les bonnes dimensions
+   - Vérifiez la dimension dans le script `sql/documents.sql` avant de l'exécuter
 
-- **Connexion à la Base de Données** : Pour toute erreur de connexion à la base de données, vous pouvez vérifier les logs directement dans Supabase. Pour Supabase cloud, allez dans "Logs" -> Postgres. Pour Supabase local, vérifiez les logs du conteneur supabase-kong ainsi que du conteneur supabase-db.
+2. **Modèle LLM sans support des appels de fonction**
+   - Tous les modèles ne supportent pas les function calling (requis par Pydantic AI)
+   - Pour OpenAI : utilisez `gpt-4o-mini`, `gpt-4o`, ou `gpt-4-turbo`
+   - Pour OpenRouter : vérifiez que le modèle supporte les "tools" dans sa documentation
+
+3. **Erreurs de connexion à Supabase**
+   - Vérifiez que vous utilisez bien le `SUPABASE_SERVICE_KEY` et non la clé publique
+   - Le format de `DATABASE_URL` doit être exact : `postgresql://user:password@host:5432/database`
+   - Consultez les logs Supabase (section "Logs" -> Postgres) pour les détails d'erreur
+
+4. **Credentials Google Drive exposés**
+   - Ne committez JAMAIS le fichier `credentials.json` dans Git
+   - Utilisez toujours `credentials.json.template` comme référence
+   - Ajoutez `credentials.json` et `token.json` au `.gitignore`
+
+5. **Pipeline RAG qui ne trouve pas les documents**
+   - Assurez-vous que l'ID du dossier Google Drive est correct
+   - Vérifiez que les permissions OAuth incluent l'accès en lecture à Google Drive
+   - Le premier scan peut prendre du temps si vous avez beaucoup de documents
+   - Consultez les logs du pipeline pour voir les fichiers traités
+
+## Sécurité
+
+- Toutes les clés API et secrets doivent être stockés dans le fichier `.env`
+- Le fichier `credentials.json` contient des secrets sensibles et ne doit jamais être commité
+- Utilisez toujours les templates fournis (`.env.example`, `credentials.json.template`) comme référence
+
+## Contribution
+
+Les contributions sont les bienvenues ! N'hésitez pas à ouvrir une issue ou une pull request.
+
+## Licence
+
+Ce projet est fourni à des fins éducatives.
