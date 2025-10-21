@@ -1,0 +1,25 @@
+# Configuration Streamlit - Style épuré et moderne
+
+[client]
+showErrorDetails = true
+
+[server]
+port = 8501
+enableCORS = false
+headless = false
+
+[ui]
+# Interface épurée sans distractions
+hideTopBar = false
+hideSidebarNav = false
+
+[theme]
+# Palette moderne beige/crème épurée
+primaryColor = "#8B7355"           # Brun doux pour les boutons
+backgroundColor = "#FAF8F3"         # Beige très clair / blanc cassé
+secondaryBackgroundColor = "#F5F1E8" # Beige clair pour sidebar et widgets
+textColor = "#2D2D2D"              # Gris anthracite pour le texte
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
