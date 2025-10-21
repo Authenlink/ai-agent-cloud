@@ -168,7 +168,7 @@ EMBEDDING_MODEL_CHOICE=text-embedding-3-small
 ```env
 # URL de la DB Postgres pour mem0 (mémoire à long terme)
 # Format : postgresql://[user]:[password]@[host]:[port]/[database_name]
-DATABASE_URL=postgresql://postgres:password@host:5432/database
+DATABASE_URL=postgresql://postgres:password@host:6543/database
 
 # Configuration Supabase pour RAG
 SUPABASE_URL=your_supabase_url
@@ -276,7 +276,7 @@ Voici les 5 problèmes les plus courants lors de la configuration :
 
 3. **Erreurs de connexion à Supabase**
    - Vérifiez que vous utilisez bien le `SUPABASE_SERVICE_KEY` et non la clé publique
-   - Le format de `DATABASE_URL` doit être exact : `postgresql://user:password@host:5432/database`
+   - Le format de `DATABASE_URL` doit être exact : `postgresql://user:password@host:6543/database`
    - Consultez les logs Supabase (section "Logs" -> Postgres) pour les détails d'erreur
 
 4. **Credentials Google Drive exposés**
