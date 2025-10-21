@@ -1,10 +1,10 @@
-# AI Agent Cloud Platform
+# AI Agent Cloud - Template Python
 
-Une plateforme d'agent IA intelligente construite avec Pydantic AI qui combine RAG (Retrieval Augmented Generation), mémoire à long terme, recherche web, analyse d'images et capacités d'exécution de code. Cette plateforme est conçue pour fonctionner entièrement dans le cloud avec des services managés.
+Un template complet pour créer votre premier agent IA en Python avec Pydantic AI. Inclut RAG (Retrieval Augmented Generation), mémoire à long terme, recherche web, analyse d'images et exécution de code. Conçu pour fonctionner entièrement dans le cloud avec des services managés.
 
 ## Vue d'ensemble
 
-Un agent IA conversationnel avec une interface Streamlit épurée, permettant d'interroger vos documents Google Drive, de rechercher sur le web, d'analyser des images et d'exécuter du code Python de manière sécurisée. L'agent utilise Supabase comme base de données vectorielle et Postgres pour la mémoire à long terme.
+Template prêt à l'emploi pour déployer un agent IA conversationnel avec interface Streamlit épurée. Interrogez vos documents Google Drive, recherchez sur le web, analysez des images et exécutez du code Python de manière sécurisée. Utilise Supabase comme base de données vectorielle et Postgres pour la mémoire à long terme.
 
 ## Fonctionnalités
 
@@ -16,10 +16,10 @@ Un agent IA conversationnel avec une interface Streamlit épurée, permettant d'
 - **Support Multi-LLM**: Compatible OpenAI et OpenRouter
 - **Interface Streamlit**: Interface de chat moderne et épurée
 
-## Structure du Projet
+## Architecture
 
 ```
-AI-AGENT-CLOUD/
+ai-agent-cloud/
 ├── .env.example                    # Exemple de variables d'environnement
 ├── .gitignore                      # Fichiers à ignorer par Git
 ├── requirements.txt                # Dépendances du projet principal
